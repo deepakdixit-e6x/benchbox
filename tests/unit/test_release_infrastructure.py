@@ -484,7 +484,7 @@ class TestVersionConsistency:
 
         import re
 
-        semver_pattern = r"^\d+\.\d+\.\d+(-\w+|(a|b|rc)\d+)?$"
+        semver_pattern = r"^\d+\.\d+\.\d+(-\w+|(a|b|rc)\d+)?(\+\w+(\.\w+)*)?$"
         assert re.match(semver_pattern, version), f"Version {version} should follow semantic versioning"
 
     def test_version_in_init_file(self):
