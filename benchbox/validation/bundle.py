@@ -807,6 +807,7 @@ KNOWN_PLATFORMS = {
     "paradedb",
     "citus",
     "gizmosql",
+    "e6data",
     "hardcharger",
     "databricks-df",
     "glue",

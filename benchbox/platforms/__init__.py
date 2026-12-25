@@ -36,6 +36,7 @@ CedarDBAdapter|.cedardb
 QuestDBAdapter|.questdb
 GizmoSQLAdapter|.gizmosql
 HardchargerAdapter|.hardcharger
+E6dataAdapter|.e6data
 DatabricksAdapter|.databricks
 BigQueryAdapter|.bigquery
 SnowflakeAdapter|.snowflake
@@ -653,6 +654,15 @@ hardcharger|allow_insecure_connection|Permit plaintext or unverified TLS connect
 hardcharger|query_timeout|Per-query timeout in seconds, enforced by the Hardcharger server (0 disables)|{'parser': 'int', 'default': 0}
 hardcharger|session_settings|Hardcharger session settings as name=value pairs separated by commas; server-wide settings are rejected|{}
 hardcharger|allow_unverified_reuse|Query preloaded tables when there is no locally generated data to compare row counts with|{'parser': 'parse_bool', 'default': False}
+e6data|host|e6data cluster hostname (or set E6DATA_HOST)|{}
+e6data|port|e6data cluster port|{'parser': 'int', 'default': 443}
+e6data|username|e6data account email (or set E6DATA_USERNAME)|{}
+e6data|password|e6data access token (or set E6DATA_PASSWORD)|{}
+e6data|catalog|Catalog that holds the benchmark tables (or set E6DATA_CATALOG)|{}
+e6data|schema|Schema that holds the benchmark tables (or set E6DATA_SCHEMA)|{}
+e6data|cluster_name|e6data cluster name, when the host serves more than one cluster|{}
+e6data|secure|Connect with TLS|{'parser': 'parse_bool', 'default': True}
+e6data|ssl_cert|Path to a PEM CA certificate for the TLS connection|{}
 synapse|server|Azure Synapse server endpoint (e.g., myworkspace.sql.azuresynapse.net)|{}
 synapse|database|Azure Synapse database name (auto-generated if not specified)|{}
 synapse|username|Azure Synapse username|{}
@@ -923,6 +933,7 @@ force_recreate|Drop and recreate the benchmark database before loading, reusing 
         platform="hardcharger",
         builder=_make_lazy_config_builder(module_path=".hardcharger", builder_name="_build_hardcharger_config"),
     )
+    PlatformHookRegistry.register_config_builder("e6data", _make_lazy_config_builder(".e6data", "_build_e6data_config"))
 
     PlatformHookRegistry.register_config_builder(
         "synapse", _make_lazy_config_builder(".azure_synapse", "_build_synapse_config")

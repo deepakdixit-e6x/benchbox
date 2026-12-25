@@ -15,6 +15,7 @@ INTENDED_DIALECTS: dict[str, str] = {
     "ducklake": "duckdb",
     "gizmosql": "duckdb",
     "hardcharger": "duckdb",
+    "e6data": "databricks",
     "clickhouse": "clickhouse",
     "clickhouse-local": "clickhouse",
     "clickhouse-server": "clickhouse",

@@ -224,6 +224,15 @@
     "key": "hardcharger",
     "status": "resolved"
   },
+  "e6data": {
+    "adapter": "benchbox.platforms.e6data.E6dataAdapter",
+    "capability": "independent_connection",
+    "declaration_site": "benchbox.core.platform_manifest",
+    "declared": true,
+    "gate": "pass",
+    "key": "e6data",
+    "status": "resolved"
+  },
   "glue": {
     "adapter": "benchbox.platforms.aws.glue_adapter.AWSGlueAdapter",
     "capability": "unsupported",

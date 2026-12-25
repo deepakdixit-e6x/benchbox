@@ -534,4 +534,5 @@ def test_the_adapters_with_cleanup_are_the_ones_the_survey_found_workable() -> N
         "fabric-lakehouse",
         "fabric-spark",
         "synapse-spark",
+        "e6data",
     }

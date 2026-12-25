@@ -603,6 +603,7 @@ DRIVER_ROOTS = frozenset(
         "flightsql",
         "adbc_driver_gizmosql",
         "adbc_driver_hardcharger",
+        "e6data_python_connector",
         "pyiceberg",
         "vortex",
         "delta",
@@ -923,6 +924,7 @@ SPECS: dict[str, Spec] = {
             r"SELECT count\(\*\)": [(0,)],
         },
     ),
+    "e6data": Spec(patches={"check_benchmark_tables_exist": lambda *a, **k: True}),
     "hardcharger": Spec(
         scripted={
             r"HARDCHARGER_VERSION\(\)": [("2.15.0", "v2.0.1")],
@@ -1052,6 +1054,7 @@ FORCE_RECREATE_FAIL_CLOSED: dict[str, str] = {
     "firebolt": "Firebolt (Core) does not support --force-recreate",
     "snowpark-connect": "Snowpark Connect does not support --force-recreate",
     "motherduck": "MotherDuck does not support --force-recreate",
+    "e6data": "e6data does not support --force-recreate",
 }
 DEFAULT_MODE_REFUSALS: dict[str, str] = {
     "ducklake-postgres_catalog": "no BenchBox run identity",

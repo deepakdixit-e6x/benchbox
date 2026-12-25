@@ -220,6 +220,35 @@ def sqlite_engine_version() -> str:
 
 
 @cache
+def _e6data_dialect():
+    from benchbox._vendor.sqlglot import exp
+    from benchbox._vendor.sqlglot.dialects.databricks import Databricks
+
+    class E6dataSql(Databricks):
+        NULL_ORDERING = "nulls_are_large"
+
+        class Tokenizer(Databricks.Tokenizer):
+            IDENTIFIERS = ['"']
+            QUOTES = ["'"]
+            STRING_ESCAPES = ["'"]
+
+        class Generator(Databricks.Generator):
+            TYPE_MAPPING = {**Databricks.Generator.TYPE_MAPPING, exp.DataType.Type.TEXT: "VARCHAR"}
+
+    return E6dataSql
+
+
+def render_e6data_sql(databricks_sql: str) -> str:
+    from benchbox._vendor import sqlglot
+
+    return STATEMENT_SEPARATOR.join(
+        statement.sql(dialect=_e6data_dialect(), identify=True)
+        for statement in sqlglot.parse(databricks_sql, read="databricks")
+        if statement is not None
+    )
+
+
+@cache
 def _sqlite_generation_dialect(version: str):
     from benchbox._vendor.sqlglot.dialects.dialect import Dialect
 

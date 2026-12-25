@@ -180,6 +180,7 @@ starrocks = ["pymysql>=1.1.0"]
 singlestore = ["singlestoredb>=1.0.0"]
 gizmosql = ["adbc-driver-gizmosql>=2.0.13,<3"]
 hardcharger = ["adbc-driver-hardcharger>=2.7.2,<3"]
+e6data = ["e6data-python-connector>=3.0.3"]
 
 clickhouse-local = ["chdb>=4.5.0; sys_platform != 'win32'"]
 table-formats = [

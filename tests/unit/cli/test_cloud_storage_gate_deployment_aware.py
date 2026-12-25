@@ -42,14 +42,14 @@ class TestRunPathGateMatchesDeployment:
         actual = PlatformRegistry.requires_cloud_storage_for_deployment(platform, resolved_deployment_mode(config))
         assert actual == expected, platform
 
-    def test_known_divergence_is_still_exactly_the_three_platforms(self):
+    def test_known_divergence_is_still_exactly_the_known_platforms(self):
         diverging = {
             name
             for name in ALL_PLATFORMS
             if PlatformRegistry.requires_cloud_storage(name)
             != PlatformRegistry.requires_cloud_storage_for_deployment(name)
         }
-        assert diverging == {"firebolt", "motherduck", "starburst"}, sorted(diverging)
+        assert diverging == {"e6data", "firebolt", "motherduck", "starburst"}, sorted(diverging)
 
     @pytest.mark.parametrize("platform", ["firebolt", "motherduck", "starburst"])
     def test_locally_deploying_cloud_platforms_are_not_gated_as_cloud(self, platform):

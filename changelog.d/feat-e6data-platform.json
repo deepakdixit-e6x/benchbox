@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "category": "added",
+      "breaking": false,
+      "text": "Experimental query-only `e6data` platform. `benchbox run --platform e6data --phases power` (or `throughput`) queries benchmark tables that already exist in the catalog and schema you select. The load, maintenance and qualify phases and `--force` are refused. Install with `uv add 'benchbox[e6data]'`."
+    }
+  ]
+}

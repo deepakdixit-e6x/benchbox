@@ -35,6 +35,18 @@ def require_vector_search_route(platform: str, mode: str | None = None) -> Vecto
     return admission
 
 
+_QUERY_ONLY_REFUSED_PHASES = ("load", "maintenance", "qualify")
+
+
+def _query_only_refused_phases(platform: str | None, phases: str | Iterable[str] | None) -> list[str]:
+    from benchbox.core.platform_manifest import is_query_only_platform
+
+    if not phases or not is_query_only_platform(platform):
+        return []
+    requested = {phase.strip().lower() for phase in (phases.split(",") if isinstance(phases, str) else phases)}
+    return [phase for phase in _QUERY_ONLY_REFUSED_PHASES if phase in requested]
+
+
 def refuse_unsupported_run(
     benchmark_id: object,
     *,
@@ -45,6 +57,12 @@ def refuse_unsupported_run(
     mode: str | None = None,
 ) -> None:
     key = normalize_tpc_benchmark_id(benchmark_id)
+    refused_phases = _query_only_refused_phases(platform, phases)
+    if refused_phases:
+        raise RunRefusedError(
+            f"{platform} is query-only, so BenchBox cannot run the {', '.join(refused_phases)} phase on it. "
+            "Use --phases power or --phases throughput against tables that already exist."
+        )
     if key == "vectorsearch" and platform:
         require_vector_search_route(platform, mode)
     if key != "tpcdi":

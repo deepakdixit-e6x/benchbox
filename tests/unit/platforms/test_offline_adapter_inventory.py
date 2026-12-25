@@ -61,6 +61,7 @@ ADAPTER_DIALECTS: dict[str, str] = {
     "citus": "postgres",
     "gizmosql": "duckdb",
     "hardcharger": "duckdb",
+    "e6data": "databricks",
 }
 
 
@@ -181,7 +182,7 @@ def _bare_adapter(key: str):
 
 
 def test_inventory_conserves_all_concrete_adapters() -> None:
-    assert len(ADAPTER_COORDINATES) == 51
+    assert len(ADAPTER_COORDINATES) == 52
     assert set(ADAPTER_DIALECTS) == set(ADAPTER_COORDINATES)
 
 

@@ -131,6 +131,8 @@ def _validate_capabilities(key: str, capabilities: object) -> None:
         raise ValueError(f"Platform {key!r} defaults to unsupported SQL mode")
     if default_mode == "dataframe" and not supports_dataframe:
         raise ValueError(f"Platform {key!r} defaults to unsupported DataFrame mode")
+    if not isinstance(capabilities.get("query_only", False), bool):
+        raise ValueError(f"Platform {key!r} query_only must be a boolean")
     sql_dialect = capabilities.get("sql_dialect")
     if supports_sql:
         if not isinstance(sql_dialect, str) or not _SQL_DIALECT_PATTERN.fullmatch(sql_dialect):
@@ -3769,6 +3771,74 @@ _PLATFORM_MANIFEST_JSON = """[
       }
     },
     "support_status": "beta"
+  },
+  {
+    "key": "e6data",
+    "aliases": [],
+    "adapter": {
+      "module": "benchbox.platforms.e6data",
+      "class_name": "E6dataAdapter",
+      "registration_order": 51,
+      "stream_connection_capability": "independent_connection"
+    },
+    "display_name": "e6data",
+    "description": "Lakehouse query engine • Query-only • Existing catalog tables",
+    "category": "cloud",
+    "libraries": [
+      {
+        "name": "e6data-python-connector",
+        "required": true,
+        "import_name": "e6data_python_connector"
+      }
+    ],
+    "requirements": [
+      "e6data-python-connector>=3.0.3"
+    ],
+    "installation_command": "uv add 'benchbox[e6data]'",
+    "adoption": "emerging",
+    "supports": [
+      "olap",
+      "distributed",
+      "cloud"
+    ],
+    "driver_package": "e6data-python-connector",
+    "notes": "Query-only. Runs benchmark queries against tables that already exist in the selected catalog and schema; BenchBox does not create, register or load tables. Queries use Databricks SQL with double-quoted identifiers.",
+    "capabilities": {
+      "supports_sql": true,
+      "sql_dialect": "databricks",
+      "supports_dataframe": false,
+      "default_mode": "sql",
+      "query_only": true,
+      "run_timeout_cleanup": true,
+      "platform_family": "e6data",
+      "cost_class": "paid_compute",
+      "default_deployment": "managed",
+      "deployment_modes": {
+        "managed": {
+          "mode": "managed",
+          "display_name": "e6data cluster",
+          "description": "Running e6data cluster",
+          "requires_credentials": true,
+          "requires_cloud_storage": false,
+          "requires_network": true,
+          "default_for_platform": true,
+          "dependencies": [
+            "e6data-python-connector"
+          ],
+          "auth_methods": [
+            "password"
+          ]
+        }
+      }
+    },
+    "required_credentials": [
+      "host",
+      "username",
+      "password",
+      "catalog",
+      "schema"
+    ],
+    "support_status": "experimental"
   }
 ]"""
 
@@ -3794,6 +3864,11 @@ def _manifest_entry_for_dialect(name: str) -> PlatformManifestEntry | None:
 def get_platform_sql_dialect(name: str) -> str | None:
     entry = _manifest_entry_for_dialect(name)
     return None if entry is None else cast(str | None, entry.capabilities.get("sql_dialect"))
+
+
+def is_query_only_platform(name: str | None) -> bool:
+    entry = get_platform_manifest_entry((name or "").strip().lower())
+    return entry is not None and bool(entry.capabilities.get("query_only", False))
 
 
 def is_valid_platform_key(key: str) -> bool:
@@ -3850,5 +3925,6 @@ __all__ = [
     "get_platform_alias_modes",
     "get_platform_manifest_entry",
     "get_platform_metadata",
+    "is_query_only_platform",
     "is_valid_platform_key",
 ]

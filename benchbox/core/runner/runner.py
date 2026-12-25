@@ -31,6 +31,7 @@ from benchbox.core.contracts import (
 )
 from benchbox.core.generation_estimate import DATA_GENERATION, QUERY_GENERATION, announce_generation_estimate
 from benchbox.core.loaded_tables import require_loaded_tables
+from benchbox.core.platform_manifest import is_query_only_platform
 from benchbox.core.results.builder import normalize_benchmark_id
 from benchbox.core.results.corpus_rule import row_count_reference_exists
 from benchbox.core.results.driver_metadata import apply_driver_metadata
@@ -1926,10 +1927,10 @@ def run_benchmark_lifecycle(
     validation_records: list[tuple[str, ValidationResult]] = []
 
     test_type = getattr(benchmark_config, "test_execution_type", "standard")
-    needs_data = test_type != "data_only"
+    target_platform_name = _target_platform_name(database_config, platform_adapter, platform_config)
+    needs_data = test_type != "data_only" and not is_query_only_platform(target_platform_name)
 
     datagen_duration, freshly_generated, manifest_reused = 0.0, False, False
-    target_platform_name = _target_platform_name(database_config, platform_adapter, platform_config)
     table_mode = str(options_map.get("table_mode", "native") or "native").lower()
     configure_adapter = partial(
         _configure_lifecycle_adapter,
